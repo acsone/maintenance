@@ -44,7 +44,6 @@ class TestMaintenanceLocation(SavepointCase):
             self.location_1.write({"parent_id": self.location_2.id})
 
         self.request.write({"equipment_id": self.equipment.id})
-        self.request._onchange_equipment_id()
         self.assertEqual(self.request.location_id.id, self.location_1.id)
 
     def test_request_creation(self):

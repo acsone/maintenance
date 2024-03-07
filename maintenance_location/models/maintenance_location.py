@@ -17,7 +17,9 @@ class MaintenanceLocation(models.Model):
 
     name = fields.Char(required=True)
     description = fields.Char()
-    complete_name = fields.Char(compute="_compute_complete_name", store=True)
+    complete_name = fields.Char(
+        compute="_compute_complete_name", store=True, recursive=True
+    )
 
     partner_id = fields.Many2one("res.partner")
 
